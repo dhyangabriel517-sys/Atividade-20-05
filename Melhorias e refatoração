@@ -1,0 +1,18 @@
+* Melhorias e refatoração de código em Kotlin  
+
+O código original tinha três problemas principais:
+concentrava toda a lógica em uma classe só, repetia 
+estrutura de `if/else` para cada status e era difícil de escalar 
+porque adicionar um status novo deixaria tudo ainda mais bagunçado. 
+Na refatoração separei cada status em sua própria classe usando o padrão Strategy, 
+criando a interface `StatusHandler` e implementações como 
+`NovoPedidoHandler` e `ProcessadoPedidoHandler`.
+Com isso o `PedidoProcessor` passou a apenas escolher qual handler executar,
+deixando o código mais legível 
+e com responsabilidade única para cada classe. Essas mudanças facilitam muito a manutenção, 
+já que um bug em
+um status específico fica isolado na classe dele, e tornam o código escalável, porque para criar um status 
+novo basta adicionar outra classe sem mexer no que já funciona. Também apliquei boas práticas como Single 
+Responsibility Principle, eliminação de duplicação, nomes claros e remoção da lógica de negócio do `main`.
+No fim, troquei o `if` gigante por um `Map` de handlers, deixando o código modular e muito mais fácil de dar
+manutenção.
